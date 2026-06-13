@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المنظومة الصحية الرقمية للطلبة | البحرين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Reem+Kufi:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#1F3864;
+  --primary-dark:#142547;
+  --primary-light:#3B5998;
+  --gold:#C5A572;
+  --gold-dark:#9B7E4F;
+  --bahrain-red:#CE1126;
+  --bahrain-red-dark:#A50E20;
+  --bg:#F5F2EC;
+  --bg-card:#FFFFFF;
+  --bg-soft:#FBF8F3;
+  --text:#1A1F2E;
+  --text-muted:#5B6478;
+  --border:#E5DDD0;
+  --green:#1B8C5F;
+  --green-soft:#E8F5EE;
+  --amber:#D97706;
+  --amber-soft:#FEF3E2;
+  --red:#C0392B;
+  --red-soft:#FDE8E6;
+  --blue:#1E40AF;
+  --blue-soft:#E0E7FF;
+  --shadow-sm: 0 2px 8px rgba(31,56,100,0.06);
+  --shadow-md: 0 8px 24px rgba(31,56,100,0.10);
+  --shadow-lg: 0 16px 48px rgba(31,56,100,0.18);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{font-family:'Tajawal',sans-serif;color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+/* ============ خلفية مزخرفة ============ */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(31,56,100,0.08) 0%, transparent 45%),
+    radial-gradient(circle at 85% 70%, rgba(206,17,38,0.05) 0%, transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(197,165,114,0.06) 0%, transparent 60%);
+}
+body::after{
+  content:'';
+  position:fixed;inset:0;z-index:-1;
+  background-image:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 20 L20 0 L40 20 L20 40 Z' fill='none' stroke='%231F3864' stroke-width='0.4' opacity='0.06'/%3E%3C/svg%3E");
+  opacity:0.4;
+}
+
+/* ============ شريط علوي ============ */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:14px 0;
+}
+.topbar-inner{
+  max-width:1400px;margin:0 auto;padding:0 28px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{display:flex;align-items:center;gap:14px;}
+.brand-mark{
+  width:46px;height:46px;flex-shrink:0;
+  background:linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  border-radius:12px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--shadow-sm);
+}
+.brand-mark::before{
+  content:'';position:absolute;inset:3px;
+  background:linear-gradient(135deg, var(--bahrain-red) 0%, var(--bahrain-red-dark) 100%);
+  border-radius:9px;clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%, 12% 90%, 25% 100%, 40% 90%, 55% 100%, 70% 90%, 85% 100%, 100% 90%, 100% 0);
+  transform:rotate(-90deg);width:60%;height:60%;left:auto;right:auto;top:auto;bottom:auto;
+  position:relative;
+}
+.brand-mark::after{
+  content:'+';
+  position:absolute;color:#fff;font-size:24px;font-weight:900;
+  font-family:'Reem Kufi',sans-serif;line-height:1;
+  filter:drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+.brand-text h1{
+  font-family:'Reem Kufi',sans-serif;
+  font-size:18px;color:var(--primary);font-weight:700;line-height:1.1;
+}
+.brand-text p{font-size:11px;color:var(--text-muted);letter-spacing:0.5px;margin-top:2px;}
+.topbar-meta{display:flex;align-items:center;gap:20px;font-size:13px;color:var(--text-muted);}
+.topbar-meta .pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--green-soft);color:var(--green);
+  padding:5px 12px;border-radius:20px;font-weight:600;
+}
+.topbar-meta .pill::before{
+  content:'';width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 3px rgba(27,140,95,0.2);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{box-shadow:0 0 0 3px rgba(27,140,95,0.2);}
+  50%{box-shadow:0 0 0 6px rgba(27,140,95,0.05);}
+}
+
+/* ============ هيدر العنوان ============ */
+.hero{
+  max-width:1400px;margin:36px auto 24px;padding:0 28px;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:stretch;
+}
+.hero-main{
+  background:linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color:#fff;border-radius:24px;padding:40px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-md);
+}
+.hero-main::before{
+  content:'';position:absolute;top:-80px;left:-80px;
+  width:300px;height:300px;
+  background:radial-gradient(circle, rgba(197,165,114,0.4) 0%, transparent 70%);
+  border-radius:50%;
+}
+.hero-main::after{
+  content:'';position:absolute;bottom:-100px;right:-50px;
+  width:280px;height:280px;
+  border:1px dashed rgba(255,255,255,0.15);border-radius:50%;
+}
+.hero-tag{
+  display:inline-block;background:rgba(197,165,114,0.2);
+  color:var(--gold);border:1px solid rgba(197,165,114,0.4);
+  padding:6px 14px;border-radius:50px;font-size:12px;font-weight:600;
+  margin-bottom:20px;letter-spacing:0.5px;
+}
+.hero-main h2{
+  font-family:'Reem Kufi',sans-serif;
+  font-size:38px;line-height:1.2;font-weight:700;
+  margin-bottom:14px;position:relative;z-index:1;
+}
+.hero-main p{font-size:15px;opacity:0.85;max-width:520px;position:relative;z-index:1;}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  margin-top:28px;position:relative;z-index:1;
+}
+.hero-stat{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.15);
+  padding:14px 16px;border-radius:14px;
+}
+.hero-stat-num{
+  font-family:'Reem Kufi',sans-serif;
+  font-size:28px;font-weight:700;color:var(--gold);
+  line-height:1;display:block;
+}
+.hero-stat-lbl{font-size:11px;opacity:0.7;margin-top:4px;}
+
+.hero-side{
+  background:var(--bg-card);border-radius:24px;padding:28px;
+  border:1px solid var(--border);box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.hero-side h3{
+  font-family:'Reem Kufi',sans-serif;color:var(--primary);
+  font-size:18px;margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.hero-side h3::before{
+  content:'';width:6px;height:24px;background:var(--bahrain-red);
+  border-radius:3px;
+}
+.principles{display:flex;flex-direction:column;gap:12px;}
+.principle{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px;border-radius:12px;
+  transition:background 0.2s;
+}
+.principle:hover{background:var(--bg-soft);}
+.principle-ico{
+  width:36px;height:36px;flex-shrink:0;
+  background:var(--blue-soft);color:var(--blue);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;
+}
+.principle:nth-child(2) .principle-ico{background:var(--green-soft);color:var(--green);}
+.principle:nth-child(3) .principle-ico{background:var(--amber-soft);color:var(--amber);}
+.principle:nth-child(4) .principle-ico{background:#FCE4EC;color:#C2185B;}
+.principle-text strong{display:block;color:var(--text);font-size:14px;margin-bottom:2px;}
+.principle-text span{font-size:12px;color:var(--text-muted);line-height:1.4;}
+
+/* ============ تنقل بين الشاشات ============ */
+.nav-tabs{
+  max-width:1400px;margin:24px auto 16px;padding:0 28px;
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+.nav-tab{
+  padding:10px 18px;background:var(--bg-card);border:1.5px solid var(--border);
+  border-radius:12px;cursor:pointer;font-family:'Tajawal',sans-serif;
+  font-size:13px;font-weight:600;color:var(--text-muted);
+  transition:all 0.2s;display:flex;align-items:center;gap:8px;
+}
+.nav-tab:hover{border-color:var(--primary);color:var(--primary);}
+.nav-tab.active{
+  background:var(--primary);color:#fff;border-color:var(--primary);
+  box-shadow:0 4px 12px rgba(31,56,100,0.3);
+}
+.nav-tab-num{
+  display:inline-flex;width:20px;height:20px;
+  background:rgba(255,255,255,0.2);border-radius:50%;
+  align-items:center;justify-content:center;font-size:11px;
+}
+.nav-tab:not(.active) .nav-tab-num{background:var(--bg-soft);color:var(--text-muted);}
+
+/* ============ شاشات النموذج ============ */
+.screen{
+  max-width:1400px;margin:0 auto 40px;padding:0 28px;
+  display:none;animation:fadeUp 0.4s ease;
+}
+.screen.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+.screen-header{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding-bottom:18px;border-bottom:2px solid var(--border);margin-bottom:24px;
+  gap:24px;flex-wrap:wrap;
+}
+.screen-title h2{
+  font-family:'Reem Kufi',sans-serif;color:var(--primary);
+  font-size:26px;margin-bottom:4px;
+}
+.screen-title p{color:var(--text-muted);font-size:14px;}
+
+/* ===== شاشة 1: لوحة الممرض ===== */
+.dashboard-grid{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:20px;
+}
+.metric-card{
+  background:var(--bg-card);border-radius:18px;padding:22px;
+  border:1px solid var(--border);position:relative;overflow:hidden;
+  transition:transform 0.2s, box-shadow 0.2s;
+}
+.metric-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+.metric-card::before{
+  content:'';position:absolute;top:0;right:0;
+  width:80px;height:80px;border-radius:0 18px 0 80px;
+  opacity:0.08;
+}
+.metric-card.blue::before{background:var(--blue);}
+.metric-card.green::before{background:var(--green);}
+.metric-card.amber::before{background:var(--amber);}
+.metric-card.red::before{background:var(--red);}
+.metric-label{font-size:12px;color:var(--text-muted);font-weight:600;margin-bottom:8px;letter-spacing:0.3px;}
+.metric-value{
+  font-family:'Reem Kufi',sans-serif;font-size:36px;font-weight:700;
+  color:var(--primary);line-height:1;
+}
+.metric-meta{
+  display:flex;align-items:center;gap:6px;margin-top:10px;
+  font-size:12px;color:var(--text-muted);
+}
+.metric-trend{
+  display:inline-flex;align-items:center;gap:4px;padding:3px 8px;
+  border-radius:6px;font-weight:600;font-size:11px;
+}
+.metric-trend.up{background:var(--green-soft);color:var(--green);}
+.metric-trend.down{background:var(--red-soft);color:var(--red);}
+
+.alert-feed{
+  background:var(--bg-card);border-radius:18px;padding:24px;
+  border:1px solid var(--border);
+}
+.feed-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border);
+}
+.feed-title{
+  font-family:'Reem Kufi',sans-serif;font-size:16px;color:var(--primary);
+  display:flex;align-items:center;gap:10px;
+}
+.live-dot{
+  width:8px;height:8px;background:var(--red);border-radius:50%;
+  box-shadow:0 0 0 4px rgba(192,57,43,0.2);
+  animation:pulse 1.5s ease-in-out infinite;
+}
+.alert-item{
+  display:flex;gap:14px;padding:14px;border-radius:12px;
+  margin-bottom:8px;border:1px solid transparent;transition:all 0.2s;
+}
+.alert-item:hover{background:var(--bg-soft);border-color:var(--border);}
+.alert-item.critical{background:var(--red-soft);border-color:rgba(192,57,43,0.2);}
+.alert-item.warn{background:var(--amber-soft);border-color:rgba(217,119,6,0.2);}
+.alert-item.info{background:var(--blue-soft);border-color:rgba(30,64,175,0.2);}
+.alert-icon{
+  width:42px;height:42px;flex-shrink:0;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:700;font-family:'Reem Kufi',sans-serif;
+}
+.alert-item.critical .alert-icon{background:var(--red);color:#fff;}
+.alert-item.warn .alert-icon{background:var(--amber);color:#fff;}
+.alert-item.info .alert-icon{background:var(--blue);color:#fff;}
+.alert-body{flex:1;}
+.alert-body h4{font-size:14px;margin-bottom:4px;color:var(--text);}
+.alert-body p{font-size:12px;color:var(--text-muted);line-height:1.5;}
+.alert-time{font-size:11px;color:var(--text-muted);margin-top:6px;display:block;}
+.alert-action{
+  padding:6px 12px;background:var(--bg-card);border:1px solid var(--border);
+  border-radius:8px;font-size:11px;font-weight:600;cursor:pointer;
+  color:var(--primary);align-self:center;flex-shrink:0;
+  transition:all 0.2s;
+}
+.alert-action:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+
+/* ===== شاشة 2: ماسح المقصف ===== */
+.cafeteria-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.scanner-box{
+  background:linear-gradient(135deg, #fff 0%, var(--bg-soft) 100%);
+  border-radius:20px;padding:32px;border:1px solid var(--border);
+  position:relative;overflow:hidden;text-align:center;
+}
+.scanner-frame{
+  width:240px;height:240px;margin:0 auto 24px;position:relative;
+  border-radius:16px;overflow:hidden;
+  background:
+    linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  box-shadow:inset 0 4px 20px rgba(0,0,0,0.3);
+  display:flex;align-items:center;justify-content:center;
+}
+.scanner-frame::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(90deg, var(--bahrain-red) 0%, transparent 50%, var(--bahrain-red) 100%);
+  opacity:0;animation:scan 2s ease-in-out infinite;
+}
+@keyframes scan{
+  0%{transform:translateY(-100%);opacity:0;}
+  50%{transform:translateY(0%);opacity:0.6;}
+  100%{transform:translateY(100%);opacity:0;}
+}
+.corner{position:absolute;width:30px;height:30px;border:3px solid var(--gold);}
+.corner.tl{top:12px;right:12px;border-bottom:none;border-left:none;border-radius:0 8px 0 0;}
+.corner.tr{top:12px;left:12px;border-bottom:none;border-right:none;border-radius:8px 0 0 0;}
+.corner.bl{bottom:12px;right:12px;border-top:none;border-left:none;border-radius:0 0 8px 0;}
+.corner.br{bottom:12px;left:12px;border-top:none;border-right:none;border-radius:0 0 0 8px;}
+.qr-pattern{
+  width:140px;height:140px;
+  background:
+    linear-gradient(#fff,#fff) 0 0/24px 24px no-repeat,
+    linear-gradient(#fff,#fff) 24px 0/24px 24px no-repeat,
+    linear-gradient(#fff,#fff) 48px 0/12px 12px no-repeat,
+    linear-gradient(#fff,#fff) 80px 0/12px 12px no-repeat,
+    linear-gradient(#fff,#fff) 0 24px/12px 12px no-repeat,
+    linear-gradient(#fff,#fff) 36px 24px/24px 24px no-repeat,
+    linear-gradient(#fff,#fff) 96px 24px/12px 12px no-repeat,
+    linear-gradient(#fff,#fff) 0 48px/24px 24px no-repeat,
+    linear-gradient(#fff,#fff) 60px 60px/12px 12px no-repeat,
+    linear-gradient(#fff,#fff) 84px 60px/24px 24px no-repeat,
+    linear-gradient(#fff,#fff) 24px 84px/12px 12px no-repeat,
+    linear-gradient(#fff,#fff) 48px 96px/24px 24px no-repeat,
+    linear-gradient(#fff,#fff) 96px 96px/12px 12px no-repeat;
+  position:relative;z-index:1;
+}
+.scanner-status{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:10px 20px;background:var(--green-soft);
+  color:var(--green);border-radius:50px;font-weight:600;font-size:14px;
+}
+.scanner-status::before{
+  content:'';width:8px;height:8px;background:var(--green);
+  border-radius:50%;animation:pulse 1.5s ease-in-out infinite;
+}
+.scanner-hint{margin-top:14px;font-size:12px;color:var(--text-muted);}
+
+.student-card{
+  background:var(--bg-card);border-radius:20px;padding:24px;
+  border:1px solid var(--border);
+}
+.student-head{
+  display:flex;gap:16px;align-items:center;
+  padding-bottom:20px;border-bottom:1px dashed var(--border);margin-bottom:20px;
+}
+.student-avatar{
+  width:64px;height:64px;border-radius:16px;flex-shrink:0;
+  background:linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-family:'Reem Kufi',sans-serif;font-size:24px;font-weight:700;
+  box-shadow:var(--shadow-sm);
+}
+.student-info h3{font-family:'Reem Kufi',sans-serif;font-size:18px;color:var(--primary);}
+.student-info .id-row{
+  display:flex;gap:14px;margin-top:6px;font-size:12px;color:var(--text-muted);
+}
+.student-info .id-row span{display:flex;align-items:center;gap:5px;}
+
+.allergy-block h4{
+  font-size:13px;color:var(--text-muted);margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.allergy-block h4::after{flex:1;content:'';height:1px;background:var(--border);}
+.allergens{display:flex;flex-direction:column;gap:10px;margin-bottom:18px;}
+.allergen{
+  display:flex;align-items:center;gap:14px;padding:14px;
+  border-radius:12px;border-right:5px solid;background:#fff;
+  box-shadow:var(--shadow-sm);
+}
+.allergen.red{border-color:var(--red);background:linear-gradient(to left, var(--red-soft) 0%, #fff 50%);}
+.allergen.amber{border-color:var(--amber);background:linear-gradient(to left, var(--amber-soft) 0%, #fff 50%);}
+.allergen.green{border-color:var(--green);background:linear-gradient(to left, var(--green-soft) 0%, #fff 50%);}
+.allergen-ico{
+  width:44px;height:44px;border-radius:12px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+}
+.allergen.red .allergen-ico{background:var(--red);color:#fff;}
+.allergen.amber .allergen-ico{background:var(--amber);color:#fff;}
+.allergen.green .allergen-ico{background:var(--green);color:#fff;}
+.allergen-info{flex:1;}
+.allergen-info strong{display:block;font-size:14px;margin-bottom:2px;}
+.allergen-info span{font-size:12px;color:var(--text-muted);}
+.allergen-level{
+  font-size:11px;padding:4px 10px;border-radius:6px;font-weight:700;
+  letter-spacing:0.5px;
+}
+.allergen.red .allergen-level{background:var(--red);color:#fff;}
+.allergen.amber .allergen-level{background:var(--amber);color:#fff;}
+.allergen.green .allergen-level{background:var(--green);color:#fff;}
+
+.cafeteria-action{
+  display:flex;gap:10px;
+}
+.btn{
+  padding:12px 18px;border-radius:12px;font-family:'Tajawal',sans-serif;
+  font-weight:700;font-size:13px;cursor:pointer;border:none;
+  transition:all 0.2s;flex:1;
+}
+.btn-primary{background:var(--primary);color:#fff;}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px);}
+.btn-danger{background:var(--red);color:#fff;}
+.btn-danger:hover{background:#A52A1A;}
+.btn-ghost{background:transparent;border:1.5px solid var(--border);color:var(--text);}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary);}
+
+/* ===== شاشة 3: بوابة ولي الأمر ===== */
+.parent-grid{display:grid;grid-template-columns:380px 1fr;gap:24px;}
+.parent-sidebar{
+  background:var(--bg-card);border-radius:20px;padding:24px;
+  border:1px solid var(--border);
+}
+.child-selector h4{
+  font-size:13px;color:var(--text-muted);margin-bottom:12px;
+}
+.child-tab{
+  display:flex;align-items:center;gap:14px;padding:14px;
+  border-radius:14px;cursor:pointer;margin-bottom:8px;
+  transition:all 0.2s;border:1.5px solid transparent;
+}
+.child-tab:hover{background:var(--bg-soft);}
+.child-tab.active{
+  background:linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color:#fff;border-color:var(--primary);
+}
+.child-tab.active .child-meta{color:rgba(255,255,255,0.85);}
+.child-avatar{
+  width:42px;height:42px;border-radius:50%;flex-shrink:0;
+  background:var(--bg-soft);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Reem Kufi',sans-serif;font-weight:700;color:var(--primary);
+}
+.child-tab.active .child-avatar{background:rgba(255,255,255,0.2);color:#fff;}
+.child-name{font-weight:700;font-size:14px;}
+.child-meta{font-size:11px;color:var(--text-muted);margin-top:2px;}
+
+.parent-main{
+  display:flex;flex-direction:column;gap:18px;
+}
+.health-card-display{
+  background:linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border-radius:20px;padding:24px;color:#fff;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.health-card-display::before{
+  content:'';position:absolute;top:-60px;left:-60px;
+  width:200px;height:200px;
+  background:radial-gradient(circle, rgba(206,17,38,0.3) 0%, transparent 70%);
+  border-radius:50%;
+}
+.health-card-display::after{
+  content:'';position:absolute;bottom:-80px;right:-30px;
+  width:240px;height:240px;
+  border:1px solid rgba(197,165,114,0.25);border-radius:50%;
+}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:30px;position:relative;z-index:1;}
+.card-head .badge{
+  background:rgba(206,17,38,0.25);border:1px solid rgba(206,17,38,0.5);
+  color:#fff;padding:5px 12px;border-radius:50px;font-size:11px;font-weight:600;
+  letter-spacing:1px;
+}
+.card-head h4{font-family:'Reem Kufi',sans-serif;font-size:14px;font-weight:500;opacity:0.85;}
+.card-name{font-family:'Reem Kufi',sans-serif;font-size:26px;font-weight:700;margin-bottom:6px;position:relative;z-index:1;}
+.card-details{display:flex;gap:24px;font-size:13px;opacity:0.85;position:relative;z-index:1;}
+.card-details span{display:flex;align-items:center;gap:6px;}
+.card-bottom{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-top:24px;position:relative;z-index:1;
+}
+.card-qr{
+  width:80px;height:80px;background:#fff;border-radius:12px;
+  padding:6px;display:flex;align-items:center;justify-content:center;
+}
+.card-qr-img{
+  width:100%;height:100%;
+  background:
+    linear-gradient(var(--primary),var(--primary)) 0 0/12px 12px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 12px 0/12px 12px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 24px 0/6px 6px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 42px 0/6px 6px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 54px 0/12px 12px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 0 12px/6px 6px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 18px 12px/12px 12px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 36px 12px/6px 6px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 54px 12px/6px 6px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 0 24px/12px 12px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 18px 30px/6px 6px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 36px 30px/12px 12px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 54px 24px/12px 12px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 6px 42px/6px 6px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 24px 42px/12px 12px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 42px 48px/6px 6px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 0 54px/12px 12px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 18px 54px/6px 6px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 36px 54px/12px 12px no-repeat,
+    linear-gradient(var(--primary),var(--primary)) 54px 60px/6px 6px no-repeat;
+  background-size:cover;
+}
+.card-emergency{font-size:11px;opacity:0.7;}
+
+.health-summary-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+}
+.summary-tile{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:14px;padding:16px;position:relative;overflow:hidden;
+}
+.summary-tile-label{font-size:11px;color:var(--text-muted);font-weight:600;}
+.summary-tile-value{
+  font-family:'Reem Kufi',sans-serif;font-size:22px;font-weight:700;
+  color:var(--primary);margin-top:6px;
+}
+.summary-tile-unit{font-size:11px;color:var(--text-muted);margin-right:4px;}
+.summary-tile.bmi-normal{border-right:3px solid var(--green);}
+.summary-tile.bmi-warn{border-right:3px solid var(--amber);}
+
+.timeline-box{
+  background:var(--bg-card);border-radius:20px;padding:24px;
+  border:1px solid var(--border);
+}
+.timeline-box h3{
+  font-family:'Reem Kufi',sans-serif;font-size:16px;color:var(--primary);
+  margin-bottom:18px;
+}
+.timeline{position:relative;padding-right:24px;}
+.timeline::before{
+  content:'';position:absolute;right:8px;top:6px;bottom:6px;
+  width:2px;background:var(--border);
+}
+.timeline-item{
+  position:relative;padding-bottom:18px;
+}
+.timeline-item::before{
+  content:'';position:absolute;right:-22px;top:6px;
+  width:14px;height:14px;border-radius:50%;background:#fff;
+  border:3px solid var(--primary);
+}
+.timeline-item.event::before{border-color:var(--green);}
+.timeline-item.alert::before{border-color:var(--red);}
+.timeline-date{font-size:11px;color:var(--text-muted);margin-bottom:4px;}
+.timeline-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.timeline-desc{font-size:12px;color:var(--text-muted);line-height:1.5;}
+
+/* ===== شاشة 4: لوحة المعلومات الوطنية ===== */
+.national-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;
+}
+.big-stat{
+  background:var(--bg-card);border-radius:18px;padding:22px;
+  border:1px solid var(--border);position:relative;
+}
+.big-stat-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;margin-bottom:14px;font-weight:700;
+}
+.big-stat .number{
+  font-family:'Reem Kufi',sans-serif;font-size:34px;font-weight:700;
+  line-height:1;color:var(--primary);
+}
+.big-stat .number small{font-size:18px;color:var(--text-muted);font-weight:500;}
+.big-stat .label{font-size:13px;color:var(--text-muted);margin-top:6px;}
+
+.charts-row{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;}
+.chart-card{
+  background:var(--bg-card);border-radius:20px;padding:24px;
+  border:1px solid var(--border);
+}
+.chart-head{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--border);
+}
+.chart-head h3{
+  font-family:'Reem Kufi',sans-serif;font-size:16px;color:var(--primary);
+}
+.chart-period{
+  display:flex;gap:4px;background:var(--bg-soft);
+  padding:4px;border-radius:10px;
+}
+.chart-period button{
+  padding:6px 14px;background:transparent;border:none;border-radius:8px;
+  font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer;
+  font-family:'Tajawal',sans-serif;
+}
+.chart-period button.active{background:#fff;color:var(--primary);box-shadow:var(--shadow-sm);}
+
+.bar-chart{display:flex;align-items:flex-end;gap:12px;height:220px;padding:0 8px;}
+.bar-col{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.bar-stack{
+  width:100%;display:flex;flex-direction:column;justify-content:flex-end;
+  height:180px;position:relative;
+}
+.bar{
+  width:100%;border-radius:6px 6px 0 0;position:relative;
+  transition:opacity 0.2s;cursor:pointer;
+}
+.bar:hover{opacity:0.8;}
+.bar:hover::after{
+  content:attr(data-value);
+  position:absolute;bottom:100%;right:50%;transform:translateX(50%);
+  background:var(--primary);color:#fff;padding:4px 10px;
+  border-radius:6px;font-size:11px;white-space:nowrap;margin-bottom:6px;
+}
+.bar-value{
+  font-family:'Reem Kufi',sans-serif;font-size:14px;font-weight:700;
+  color:var(--primary);margin-bottom:4px;
+}
+.bar-label{font-size:11px;color:var(--text-muted);text-align:center;}
+
+.donut-chart{position:relative;width:200px;height:200px;margin:0 auto 20px;}
+.donut-center{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.donut-center-num{
+  font-family:'Reem Kufi',sans-serif;font-size:30px;font-weight:700;color:var(--primary);
+}
+.donut-center-lbl{font-size:11px;color:var(--text-muted);margin-top:2px;}
+.donut-legend{display:flex;flex-direction:column;gap:10px;}
+.donut-item{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;
+}
+.donut-item-left{display:flex;align-items:center;gap:8px;}
+.donut-dot{width:12px;height:12px;border-radius:3px;}
+.donut-pct{font-weight:700;color:var(--primary);}
+
+.regions-table{
+  background:var(--bg-card);border-radius:20px;padding:24px;
+  border:1px solid var(--border);margin-top:20px;
+}
+table{width:100%;border-collapse:collapse;}
+th{
+  text-align:right;padding:12px 8px;font-size:12px;color:var(--text-muted);
+  font-weight:600;border-bottom:1px solid var(--border);
+}
+td{padding:14px 8px;font-size:13px;border-bottom:1px solid var(--bg-soft);}
+.rank{
+  display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;
+  background:var(--bg-soft);color:var(--primary);border-radius:8px;
+  font-family:'Reem Kufi',sans-serif;font-weight:700;font-size:13px;
+}
+.rank.gold{background:linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);color:#fff;}
+.progress-cell{display:flex;align-items:center;gap:10px;}
+.progress-bar{flex:1;height:6px;background:var(--bg-soft);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 100%);}
+.progress-pct{font-family:'Reem Kufi',sans-serif;font-weight:700;color:var(--primary);font-size:13px;min-width:40px;}
+
+/* ===== شاشة 5: حالة طوارئ ===== */
+.emergency-screen{
+  display:grid;grid-template-columns:1fr 380px;gap:24px;
+}
+.emergency-main{
+  background:linear-gradient(135deg, var(--red) 0%, #8B1A0E 100%);
+  border-radius:20px;padding:32px;color:#fff;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.emergency-main::before{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30 Z' fill='none' stroke='%23fff' stroke-width='0.5' opacity='0.1'/%3E%3C/svg%3E");
+  opacity:0.5;
+}
+.emergency-alert{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.3);
+  padding:8px 16px;border-radius:50px;font-weight:700;font-size:13px;
+  margin-bottom:24px;position:relative;z-index:1;
+  animation:emergency-pulse 1.5s ease-in-out infinite;
+}
+@keyframes emergency-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0.4);}
+  50%{box-shadow:0 0 0 12px rgba(255,255,255,0);}
+}
+.emergency-alert::before{
+  content:'!';width:22px;height:22px;background:#fff;color:var(--red);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:'Reem Kufi',sans-serif;font-weight:900;
+}
+.emergency-main h2{
+  font-family:'Reem Kufi',sans-serif;font-size:32px;line-height:1.2;
+  margin-bottom:8px;position:relative;z-index:1;
+}
+.emergency-sub{opacity:0.85;font-size:14px;position:relative;z-index:1;}
+
+.emergency-protocol{
+  background:rgba(255,255,255,0.1);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.2);
+  border-radius:16px;padding:20px;margin-top:24px;position:relative;z-index:1;
+}
+.emergency-protocol h3{
+  font-family:'Reem Kufi',sans-serif;font-size:15px;margin-bottom:14px;
+  display:flex;align-items:center;gap:8px;
+}
+.protocol-steps{display:flex;flex-direction:column;gap:10px;}
+.protocol-step{
+  display:flex;align-items:flex-start;gap:12px;padding:10px;
+  background:rgba(255,255,255,0.08);border-radius:10px;
+}
+.protocol-num{
+  width:28px;height:28px;background:#fff;color:var(--red);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:'Reem Kufi',sans-serif;font-weight:900;font-size:14px;
+  flex-shrink:0;
+}
+.protocol-step strong{display:block;font-size:13px;margin-bottom:2px;}
+.protocol-step span{font-size:11px;opacity:0.8;}
+
+.emergency-info{display:flex;flex-direction:column;gap:16px;}
+.info-card{
+  background:var(--bg-card);border-radius:16px;padding:18px;
+  border:1px solid var(--border);
+}
+.info-card-head{
+  display:flex;align-items:center;gap:10px;margin-bottom:12px;
+  padding-bottom:10px;border-bottom:1px dashed var(--border);
+}
+.info-card-head .ico{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;color:#fff;
+}
+.info-card-head .ico.red{background:var(--red);}
+.info-card-head .ico.blue{background:var(--blue);}
+.info-card-head .ico.green{background:var(--green);}
+.info-card-head h4{font-size:13px;color:var(--primary);font-family:'Reem Kufi',sans-serif;}
+.info-row{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;}
+.info-row span:first-child{color:var(--text-muted);}
+.info-row span:last-child{font-weight:600;color:var(--text);}
+
+.contact-btn{
+  display:flex;align-items:center;gap:10px;
+  width:100%;padding:12px;background:var(--green);color:#fff;
+  border:none;border-radius:12px;font-family:'Tajawal',sans-serif;
+  font-weight:700;font-size:14px;cursor:pointer;transition:all 0.2s;
+  margin-bottom:8px;
+}
+.contact-btn:hover{background:#147A4F;transform:translateX(-2px);}
+.contact-btn .ico{
+  width:32px;height:32px;background:rgba(255,255,255,0.2);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.contact-btn.red{background:var(--red);}
+.contact-btn.red:hover{background:#A52A1A;}
+.contact-btn.blue{background:var(--blue);}
+.contact-btn.blue:hover{background:#1E3A8A;}
+
+/* ============ تذييل ============ */
+footer{
+  max-width:1400px;margin:60px auto 40px;padding:32px 28px;
+  border-top:2px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;
+}
+footer p{font-size:12px;color:var(--text-muted);line-height:1.6;max-width:600px;}
+footer .pillars{display:flex;gap:14px;flex-wrap:wrap;}
+footer .pillar{
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;
+  background:var(--bg-card);border:1px solid var(--border);
+  padding:6px 12px;border-radius:50px;color:var(--text-muted);
+}
+
+/* ============ responsive ============ */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;}
+  .dashboard-grid,.national-grid,.charts-row,.parent-grid,.cafeteria-layout,.emergency-screen{grid-template-columns:1fr;}
+  .health-summary-grid{grid-template-columns:repeat(2,1fr);}
+  .hero-main h2{font-size:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ الشريط العلوي ============ -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-mark"></div>
+      <div class="brand-text">
+        <h1>المنظومة الصحية الرقمية للطلبة</h1>
+        <p>مملكة البحرين · معهد الإدارة العامة · تكوين 47</p>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span>الإصدار التجريبي 1.0</span>
+      <span class="pill">النظام يعمل</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ هيدر العنوان ============ -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-main">
+      <span class="hero-tag">⬡ نموذج أولي تفاعلي · Prototype</span>
+      <h2>منظومة موحّدة لصحة 155 ألف طالب وطالبة</h2>
+      <p>ربط رقمي بين منظومة I-SEHA الوطنية و 209 مدارس حكومية، يحفظ السجل الصحي، يكتشف الحالات مبكراً، ويتدخل في الطوارئ خلال ثوانٍ — استناداً إلى منهجية التفكير التصميمي وقانون الطفل البحريني (37/2012، المادة 14).</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="hero-stat-num">155K</span>
+          <span class="hero-stat-lbl">طالب وطالبة</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">209</span>
+          <span class="hero-stat-lbl">مدرسة حكومية</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">‹ 30s</span>
+          <span class="hero-stat-lbl">للوصول للسجل في الطوارئ</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-side">
+      <h3>المبادئ التصميمية</h3>
+      <div class="principles">
+        <div class="principle">
+          <div class="principle-ico">🛡</div>
+          <div class="principle-text">
+            <strong>الخصوصية أولاً</strong>
+            <span>تشفير AES-256 والتزام كامل بقانون 30/2018</span>
+          </div>
+        </div>
+        <div class="principle">
+          <div class="principle-ico">⚡</div>
+          <div class="principle-text">
+            <strong>سرعة الاستجابة</strong>
+            <span>وصول للبيانات الحرجة عبر QR في 5 ثوانٍ</span>
+          </div>
+        </div>
+        <div class="principle">
+          <div class="principle-ico">◈</div>
+          <div class="principle-text">
+            <strong>تصميم شامل</strong>
+            <span>WCAG 2.1 AA · يعمل على كل الأجهزة</span>
+          </div>
+        </div>
+        <div class="principle">
+          <div class="principle-ico">✦</div>
+          <div class="principle-text">
+            <strong>قيادة بالبيانات</strong>
+            <span>18 مؤشر أداء تُغذّي قرارات السياسة الصحية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ تنقل ============ -->
+<nav class="nav-tabs">
+  <button class="nav-tab active" data-screen="nurse">
+    <span class="nav-tab-num">1</span> لوحة الممرض المدرسي
+  </button>
+  <button class="nav-tab" data-screen="cafeteria">
+    <span class="nav-tab-num">2</span> ماسح المقصف · نظام الحساسية
+  </button>
+  <button class="nav-tab" data-screen="parent">
+    <span class="nav-tab-num">3</span> بوابة ولي الأمر
+  </button>
+  <button class="nav-tab" data-screen="national">
+    <span class="nav-tab-num">4</span> اللوحة الوطنية
+  </button>
+  <button class="nav-tab" data-screen="emergency">
+    <span class="nav-tab-num">5</span> سيناريو طوارئ
+  </button>
+</nav>
+
+<!-- ============ شاشة 1: لوحة الممرض ============ -->
+<section class="screen active" data-screen="nurse">
+  <div class="screen-header">
+    <div class="screen-title">
+      <h2>لوحة الممرض المدرسي</h2>
+      <p>مدرسة الحد الابتدائية للبنين · م. خالد عبدالله · صباح الخميس 15 مايو 2026</p>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="metric-card blue">
+      <div class="metric-label">إجمالي الطلبة</div>
+      <div class="metric-value">847</div>
+      <div class="metric-meta">
+        <span class="metric-trend up">▲ 12</span>
+        <span>منذ بداية الفصل</span>
+      </div>
+    </div>
+    <div class="metric-card amber">
+      <div class="metric-label">حالات مزمنة مسجّلة</div>
+      <div class="metric-value">63</div>
+      <div class="metric-meta">
+        <span>7.4% من الطلبة · مُتابعة نشطة</span>
+      </div>
+    </div>
+    <div class="metric-card red">
+      <div class="metric-label">حساسيات شديدة</div>
+      <div class="metric-value">11</div>
+      <div class="metric-meta">
+        <span>صدمات تأقية محتملة · إبينفرين متاح</span>
+      </div>
+    </div>
+    <div class="metric-card green">
+      <div class="metric-label">تطعيمات هذا الأسبوع</div>
+      <div class="metric-value">28</div>
+      <div class="metric-meta">
+        <span class="metric-trend up">▲ 100%</span>
+        <span>اكتمال الجدول</span>
+      </div>
+    </div>
+    <div class="metric-card blue">
+      <div class="metric-label">زيارات اليوم</div>
+      <div class="metric-value">14</div>
+      <div class="metric-meta">
+        <span>متوسط 4 دقائق للزيارة</span>
+      </div>
+    </div>
+    <div class="metric-card amber">
+      <div class="metric-label">إحالات للتخصص</div>
+      <div class="metric-value">3</div>
+      <div class="metric-meta">
+        <span>قيد الانتظار من I-SEHA</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="alert-feed">
+    <div class="feed-header">
+      <div class="feed-title">
+        <span class="live-dot"></span> التنبيهات المباشرة
+      </div>
+      <span style="font-size:12px;color:var(--text-muted);">آخر تحديث: قبل 7 ثوانٍ</span>
+    </div>
+
+    <div class="alert-item critical">
+      <div class="alert-icon">⚠</div>
+      <div class="alert-body">
+        <h4>حساسية حادّة - الطالب أحمد العنزي · الصف 3-ب</h4>
+        <p>تم رصد مكوّن "زيت الفول السوداني" في وجبة المقصف · نُبِّه المقصف وأولياء الأمر</p>
+        <span class="alert-time">قبل دقيقتين · مُتابع</span>
+      </div>
+      <button class="alert-action">عرض السجل</button>
+    </div>
+
+    <div class="alert-item warn">
+      <div class="alert-icon">⚕</div>
+      <div class="alert-body">
+        <h4>متابعة سكري - الطالبة دانة الفهد · الصف 5-أ</h4>
+        <p>قراءة جلوكوز صباحية 215 mg/dL · يُنصح بتنبيه ولي الأمر وإعطاء وجبة منخفضة الكربوهيدرات</p>
+        <span class="alert-time">قبل 8 دقائق</span>
+      </div>
+      <button class="alert-action">إجراء</button>
+    </div>
+
+    <div class="alert-item info">
+      <div class="alert-icon">𝒾</div>
+      <div class="alert-body">
+        <h4>موعد فحص النظر - 23 طالب من الصف الأول</h4>
+        <p>الفحص يبدأ غداً 9:00 صباحاً · تم إرسال إشعار لأولياء الأمور لمنح الإذن</p>
+        <span class="alert-time">قبل 32 دقيقة</span>
+      </div>
+      <button class="alert-action">تأكيد</button>
+    </div>
+
+    <div class="alert-item warn">
+      <div class="alert-icon">⚖</div>
+      <div class="alert-body">
+        <h4>زيادة ملحوظة في مؤشر كتلة الجسم - الصف 4</h4>
+        <p>18 طالب تجاوزوا المئوي 95 · يُقترح إطلاق برنامج "صحتك أولاً" بالتعاون مع المعلم</p>
+        <span class="alert-time">قبل ساعة</span>
+      </div>
+      <button class="alert-action">خطّة</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ شاشة 2: ماسح المقصف ============ -->
+<section class="screen" data-screen="cafeteria">
+  <div class="screen-header">
+    <div class="screen-title">
+      <h2>ماسح المقصف · نظام الحساسية بالألوان</h2>
+      <p>عند مسح بطاقة الطالب أو هويته الرقمية، يظهر تنبيه فوري بمستوى الحساسية وفق ترميز ضوء المرور</p>
+    </div>
+  </div>
+
+  <div class="cafeteria-layout">
+    <div class="scanner-box">
+      <div class="scanner-frame">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+        <div class="qr-pattern"></div>
+      </div>
+      <div class="scanner-status">جاهز للمسح</div>
+      <p class="scanner-hint">امسح بطاقة الطالب أو حمّل تطبيق "صحتي" بالعميد الرقمي للهوية</p>
+    </div>
+
+    <div class="student-card">
+      <div class="student-head">
+        <div class="student-avatar">ع.أ</div>
+        <div class="student-info">
+          <h3>أحمد عبدالله العنزي</h3>
+          <div class="id-row">
+            <span>⬡ 870501234</span>
+            <span>✦ الصف 3-ب</span>
+            <span>◷ 8 سنوات</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="allergy-block">
+        <h4>الحساسيات المسجّلة</h4>
+        <div class="allergens">
+          <div class="allergen red">
+            <div class="allergen-ico">⊘</div>
+            <div class="allergen-info">
+              <strong>الفول السوداني والمكسرات</strong>
+              <span>صدمة تأقية محتملة · إبينفرين متاح في الحقيبة</span>
+            </div>
+            <div class="allergen-level">حرج</div>
+          </div>
+          <div class="allergen amber">
+            <div class="allergen-ico">◐</div>
+            <div class="allergen-info">
+              <strong>منتجات الألبان (اللاكتوز)</strong>
+              <span>عسر هضم · يُنصح بالبدائل النباتية</span>
+            </div>
+            <div class="allergen-level">متوسط</div>
+          </div>
+          <div class="allergen green">
+            <div class="allergen-ico">◉</div>
+            <div class="allergen-info">
+              <strong>خطة غذائية: غني بالحديد</strong>
+              <span>نقص حديد طفيف · يفضّل البقوليات والخضراوات الورقية</span>
+            </div>
+            <div class="allergen-level">توصية</div>
+          </div>
+        </div>
+
+        <div class="cafeteria-action">
+          <button class="btn btn-danger" onclick="alert('تم رفض البيع — تم إخطار الممرض')">⊘ رفض البيع</button>
+          <button class="btn btn-primary" onclick="alert('تم تسجيل الشراء واقتراح بديل آمن')">✓ متابعة مع بديل</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ شاشة 3: بوابة ولي الأمر ============ -->
+<section class="screen" data-screen="parent">
+  <div class="screen-header">
+    <div class="screen-title">
+      <h2>بوابة ولي الأمر · تطبيق صحتي</h2>
+      <p>سجل صحي شامل لجميع الأبناء في مكان واحد · إشعارات لحظية · تواصل مباشر مع المدرسة</p>
+    </div>
+  </div>
+
+  <div class="parent-grid">
+    <div class="parent-sidebar">
+      <div class="child-selector">
+        <h4>الأبناء (3)</h4>
+        <div class="child-tab active">
+          <div class="child-avatar">س.م</div>
+          <div>
+            <div class="child-name">سارة محمد العتيبي</div>
+            <div class="child-meta">الصف 5-أ · 11 سنة · مدرسة الرفاع</div>
+          </div>
+        </div>
+        <div class="child-tab">
+          <div class="child-avatar">ع.م</div>
+          <div>
+            <div class="child-name">عمر محمد العتيبي</div>
+            <div class="child-meta">الصف 2-ب · 8 سنوات · مدرسة الرفاع</div>
+          </div>
+        </div>
+        <div class="child-tab">
+          <div class="child-avatar">ل.م</div>
+          <div>
+            <div class="child-name">لينا محمد العتيبي</div>
+            <div class="child-meta">الروضة · 5 سنوات · حضانة الزهراء</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="parent-main">
+      <div class="health-card-display">
+        <div class="card-head">
+          <div>
+            <h4>البطاقة الصحية الرقمية</h4>
+          </div>
+          <span class="badge">صالحة · 2026/2027</span>
+        </div>
+        <div class="card-name">سارة محمد العتيبي</div>
+        <div class="card-details">
+          <span>⬡ 121005678</span>
+          <span>♀ زمرة الدم: O+</span>
+          <span>✦ الصف 5-أ</span>
+        </div>
+        <div class="card-bottom">
+          <div>
+            <div class="card-emergency">في الطوارئ: محمد العتيبي · 36123456</div>
+          </div>
+          <div class="card-qr">
+            <div class="card-qr-img"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="health-summary-grid">
+        <div class="summary-tile bmi-normal">
+          <div class="summary-tile-label">مؤشر كتلة الجسم</div>
+          <div class="summary-tile-value">18.4 <span class="summary-tile-unit">طبيعي</span></div>
+        </div>
+        <div class="summary-tile">
+          <div class="summary-tile-label">الطول</div>
+          <div class="summary-tile-value">142 <span class="summary-tile-unit">سم</span></div>
+        </div>
+        <div class="summary-tile">
+          <div class="summary-tile-label">الوزن</div>
+          <div class="summary-tile-value">37 <span class="summary-tile-unit">كجم</span></div>
+        </div>
+        <div class="summary-tile bmi-warn">
+          <div class="summary-tile-label">حدة النظر</div>
+          <div class="summary-tile-value">6/9 <span class="summary-tile-unit">يُتابع</span></div>
+        </div>
+      </div>
+
+      <div class="timeline-box">
+        <h3>الخط الزمني الصحي</h3>
+        <div class="timeline">
+          <div class="timeline-item alert">
+            <div class="timeline-date">12 مايو 2026 · 10:24 ص</div>
+            <div class="timeline-title">⚠ تنبيه: صداع متكرر</div>
+            <div class="timeline-desc">سجّلت الممرضة شكوى صداع للمرة الثالثة هذا الأسبوع · تمت إحالة سارة لطبيب العائلة في المركز الصحي · تم حجز موعد تلقائياً عبر I-SEHA: 18 مايو 11:00 ص.</div>
+          </div>
+          <div class="timeline-item event">
+            <div class="timeline-date">7 مايو 2026 · 09:15 ص</div>
+            <div class="timeline-title">✓ فحص النظر السنوي</div>
+            <div class="timeline-desc">حدة النظر 6/9 في العين اليمنى و6/12 في اليسرى · يُنصح بمراجعة طبيب العيون · رابط الإحالة في I-SEHA متاح للأم.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">28 أبريل 2026</div>
+            <div class="timeline-title">قياسات النمو الفصلية</div>
+            <div class="timeline-desc">الطول والوزن في النطاق المئوي 60 · مؤشر كتلة الجسم 18.4 · نمو طبيعي ومستقر.</div>
+          </div>
+          <div class="timeline-item event">
+            <div class="timeline-date">15 فبراير 2026</div>
+            <div class="timeline-title">✓ تطعيم HPV (الجرعة الأولى)</div>
+            <div class="timeline-desc">تم إعطاء التطعيم وفق برنامج التحصين الوطني · الجرعة الثانية: 15 أغسطس 2026.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ شاشة 4: لوحة المعلومات الوطنية ============ -->
+<section class="screen" data-screen="national">
+  <div class="screen-header">
+    <div class="screen-title">
+      <h2>لوحة المعلومات الوطنية للصحة المدرسية</h2>
+      <p>وزارة التربية والتعليم · وكالة الخدمات · بيانات لحظية لـ 209 مدرسة حكومية</p>
+    </div>
+  </div>
+
+  <div class="national-grid">
+    <div class="big-stat">
+      <div class="big-stat-icon" style="background:var(--blue-soft);color:var(--blue);">⌂</div>
+      <div class="number">155,247</div>
+      <div class="label">طلبة المدارس الحكومية</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-icon" style="background:var(--green-soft);color:var(--green);">✓</div>
+      <div class="number">94.7<small>%</small></div>
+      <div class="label">سجلات صحية مكتملة</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-icon" style="background:var(--amber-soft);color:var(--amber);">◑</div>
+      <div class="number">17.9<small>%</small></div>
+      <div class="label">معدل السمنة (GSHS 2016)</div>
+    </div>
+    <div class="big-stat">
+      <div class="big-stat-icon" style="background:var(--red-soft);color:var(--red);">⚠</div>
+      <div class="number">9.9<small>%</small></div>
+      <div class="label">حساسية غذائية مسجّلة</div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>توزيع مؤشر كتلة الجسم بين الطلبة (13-17 سنة)</h3>
+        <div class="chart-period">
+          <button>أسبوع</button>
+          <button>شهر</button>
+          <button class="active">سنة</button>
+        </div>
+      </div>
+      <div class="bar-chart">
+        <div class="bar-col">
+          <div class="bar-stack">
+            <div class="bar" data-value="نقص الوزن: 5.2%" style="height:13%;background:linear-gradient(180deg, var(--blue) 0%, #6E8DC8 100%);"></div>
+          </div>
+          <div class="bar-value">5.2%</div>
+          <div class="bar-label">نقص الوزن</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-stack">
+            <div class="bar" data-value="طبيعي: 38.3%" style="height:96%;background:linear-gradient(180deg, var(--green) 0%, #4FAB81 100%);"></div>
+          </div>
+          <div class="bar-value">38.3%</div>
+          <div class="bar-label">طبيعي</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-stack">
+            <div class="bar" data-value="زيادة الوزن: 38.6%" style="height:97%;background:linear-gradient(180deg, var(--amber) 0%, #F4B05D 100%);"></div>
+          </div>
+          <div class="bar-value">38.6%</div>
+          <div class="bar-label">زيادة الوزن</div>
+        </div>
+        <div class="bar-col">
+          <div class="bar-stack">
+            <div class="bar" data-value="سمنة: 17.9%" style="height:45%;background:linear-gradient(180deg, var(--red) 0%, #E07065 100%);"></div>
+          </div>
+          <div class="bar-value">17.9%</div>
+          <div class="bar-label">سمنة</div>
+        </div>
+      </div>
+      <p style="font-size:11px;color:var(--text-muted);margin-top:14px;text-align:center;">المصدر: المسح الصحي العالمي للطلاب GSHS البحرين 2016 · منظمة الصحة العالمية</p>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-head">
+        <h3>الحالات الصحية الأكثر شيوعاً</h3>
+      </div>
+      <div class="donut-chart">
+        <svg viewBox="0 0 200 200" style="transform:rotate(-90deg);">
+          <circle cx="100" cy="100" r="80" fill="none" stroke="var(--bg-soft)" stroke-width="28"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="var(--red)" stroke-width="28"
+                  stroke-dasharray="138 502" stroke-dashoffset="0"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="var(--amber)" stroke-width="28"
+                  stroke-dasharray="100 502" stroke-dashoffset="-138"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="var(--blue)" stroke-width="28"
+                  stroke-dasharray="76 502" stroke-dashoffset="-238"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="var(--green)" stroke-width="28"
+                  stroke-dasharray="50 502" stroke-dashoffset="-314"/>
+          <circle cx="100" cy="100" r="80" fill="none" stroke="var(--gold)" stroke-width="28"
+                  stroke-dasharray="38 502" stroke-dashoffset="-364"/>
+        </svg>
+        <div class="donut-center">
+          <div class="donut-center-num">28.4K</div>
+          <div class="donut-center-lbl">حالة موثّقة</div>
+        </div>
+      </div>
+      <div class="donut-legend">
+        <div class="donut-item">
+          <div class="donut-item-left"><div class="donut-dot" style="background:var(--red);"></div> سمنة وزيادة وزن</div>
+          <span class="donut-pct">27.5%</span>
+        </div>
+        <div class="donut-item">
+          <div class="donut-item-left"><div class="donut-dot" style="background:var(--amber);"></div> أمراض الجهاز التنفسي (الربو)</div>
+          <span class="donut-pct">19.9%</span>
+        </div>
+        <div class="donut-item">
+          <div class="donut-item-left"><div class="donut-dot" style="background:var(--blue);"></div> ضعف النظر</div>
+          <span class="donut-pct">15.1%</span>
+        </div>
+        <div class="donut-item">
+          <div class="donut-item-left"><div class="donut-dot" style="background:var(--green);"></div> حساسية غذائية</div>
+          <span class="donut-pct">9.9%</span>
+        </div>
+        <div class="donut-item">
+          <div class="donut-item-left"><div class="donut-dot" style="background:var(--gold);"></div> أخرى</div>
+          <span class="donut-pct">7.6%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="regions-table">
+    <div class="chart-head">
+      <h3>أداء المدارس وفق نسبة استكمال السجلات الصحية</h3>
+      <span style="font-size:11px;color:var(--text-muted);">المحافظة · العاصمة الشمالية</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:60px;">#</th>
+          <th>المدرسة</th>
+          <th>المرحلة</th>
+          <th>عدد الطلبة</th>
+          <th>نسبة الاكتمال</th>
+          <th>زيارات الطوارئ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rank gold">١</span></td>
+          <td><strong>مدرسة المحرق الابتدائية</strong></td>
+          <td>ابتدائي بنين</td>
+          <td>892</td>
+          <td><div class="progress-cell"><div class="progress-bar"><div class="progress-fill" style="width:99%;"></div></div><span class="progress-pct">99%</span></div></td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td><span class="rank gold">٢</span></td>
+          <td><strong>مدرسة جدحفص الثانوية</strong></td>
+          <td>ثانوي بنات</td>
+          <td>1,234</td>
+          <td><div class="progress-cell"><div class="progress-bar"><div class="progress-fill" style="width:97%;"></div></div><span class="progress-pct">97%</span></div></td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td><span class="rank gold">٣</span></td>
+          <td><strong>مدرسة الرفاع الإعدادية</strong></td>
+          <td>إعدادي بنين</td>
+          <td>756</td>
+          <td><div class="progress-cell"><div class="progress-bar"><div class="progress-fill" style="width:95%;"></div></div><span class="progress-pct">95%</span></div></td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td><span class="rank">٤</span></td>
+          <td><strong>مدرسة عيسى التقنية</strong></td>
+          <td>ثانوي بنين</td>
+          <td>823</td>
+          <td><div class="progress-cell"><div class="progress-bar"><div class="progress-fill" style="width:91%;"></div></div><span class="progress-pct">91%</span></div></td>
+          <td>7</td>
+        </tr>
+        <tr>
+          <td><span class="rank">٥</span></td>
+          <td><strong>مدرسة سترة الابتدائية</strong></td>
+          <td>ابتدائي بنات</td>
+          <td>645</td>
+          <td><div class="progress-cell"><div class="progress-bar"><div class="progress-fill" style="width:88%;"></div></div><span class="progress-pct">88%</span></div></td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td><span class="rank">٦</span></td>
+          <td><strong>مدرسة البديع المتوسطة</strong></td>
+          <td>إعدادي بنات</td>
+          <td>578</td>
+          <td><div class="progress-cell"><div class="progress-bar"><div class="progress-fill" style="width:84%;"></div></div><span class="progress-pct">84%</span></div></td>
+          <td>4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ شاشة 5: سيناريو طوارئ ============ -->
+<section class="screen" data-screen="emergency">
+  <div class="screen-header">
+    <div class="screen-title">
+      <h2>سيناريو حالة طارئة · صدمة تأقية</h2>
+      <p>محاكاة: المعلم يمسح بطاقة الطالب أحمد فيتلقى البروتوكول المعتمد فوراً</p>
+    </div>
+  </div>
+
+  <div class="emergency-screen">
+    <div class="emergency-main">
+      <div class="emergency-alert">حالة طارئة — أولوية حرجة</div>
+      <h2>أحمد عبدالله العنزي</h2>
+      <div class="emergency-sub">الصف 3-ب · 8 سنوات · مدرسة الحد الابتدائية للبنين · 09:47 صباحاً</div>
+
+      <div class="emergency-protocol">
+        <h3>⚡ البروتوكول الفوري — صدمة الحساسية (Anaphylaxis)</h3>
+        <div class="protocol-steps">
+          <div class="protocol-step">
+            <div class="protocol-num">1</div>
+            <div>
+              <strong>أعطِ حقنة الإبينفرين (EpiPen Jr 0.15mg) الآن</strong>
+              <span>في الجانب الخارجي للفخذ · موقعها في حقيبة الطالب أو الحقيبة الطبية للمدرسة</span>
+            </div>
+          </div>
+          <div class="protocol-step">
+            <div class="protocol-num">2</div>
+            <div>
+              <strong>اتصل بالإسعاف 999</strong>
+              <span>أبلغ: "صدمة تأقية لطفل 8 سنوات في مدرسة الحد · إعطاء إبينفرين"</span>
+            </div>
+          </div>
+          <div class="protocol-step">
+            <div class="protocol-num">3</div>
+            <div>
+              <strong>أبقِ الطفل مستلقياً ورفع الأرجل</strong>
+              <span>لا تتركه · راقب التنفس · إذا تقيأ ضعه على جانبه</span>
+            </div>
+          </div>
+          <div class="protocol-step">
+            <div class="protocol-num">4</div>
+            <div>
+              <strong>جرعة ثانية بعد 5-15 دقيقة إذا لم تتحسن الأعراض</strong>
+              <span>الجرعة الثانية في الحقيبة الطبية الاحتياطية</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="emergency-info">
+      <button class="contact-btn red">
+        <div class="ico">☏</div>
+        <div>
+          <div>اتصل بالإسعاف 999</div>
+          <div style="font-size:11px;opacity:0.85;">سيتم مشاركة الموقع تلقائياً</div>
+        </div>
+      </button>
+      <button class="contact-btn green">
+        <div class="ico">📱</div>
+        <div>
+          <div>تواصل مع ولي الأمر</div>
+          <div style="font-size:11px;opacity:0.85;">عبدالله العنزي · 36540123</div>
+        </div>
+      </button>
+      <button class="contact-btn blue">
+        <div class="ico">⚕</div>
+        <div>
+          <div>أبلغ ممرض المدرسة</div>
+          <div style="font-size:11px;opacity:0.85;">م. خالد · داخلي 245</div>
+        </div>
+      </button>
+
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="ico red">⚠</div>
+          <h4>تنبيه طبي</h4>
+        </div>
+        <div class="info-row"><span>الحساسية:</span><span>فول سوداني · مكسرات</span></div>
+        <div class="info-row"><span>الحدة:</span><span style="color:var(--red);">صدمة تأقية</span></div>
+        <div class="info-row"><span>آخر حدث:</span><span>قبل سنتين</span></div>
+        <div class="info-row"><span>زمرة الدم:</span><span>A+</span></div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="ico blue">⊕</div>
+          <h4>الأدوية الحالية</h4>
+        </div>
+        <div class="info-row"><span>EpiPen Jr 0.15mg</span><span>عند الحاجة</span></div>
+        <div class="info-row"><span>Cetirizine 5mg</span><span>يومياً</span></div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-card-head">
+          <div class="ico green">⊙</div>
+          <h4>سُجِّل تلقائياً</h4>
+        </div>
+        <div class="info-row"><span>تنبيه I-SEHA:</span><span style="color:var(--green);">✓ مُرسَل</span></div>
+        <div class="info-row"><span>إخطار ولي الأمر:</span><span style="color:var(--green);">✓ مُستلَم</span></div>
+        <div class="info-row"><span>الإسعاف:</span><span style="color:var(--amber);">جاهز</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ تذييل ============ -->
+<footer>
+  <p>
+    <strong style="color:var(--primary);font-family:'Reem Kufi',sans-serif;font-size:14px;">المنظومة الصحية الرقمية للطلبة</strong><br>
+    نموذج أولي غير ربحي للأغراض الأكاديمية · مشروع تكوين 47 - معهد الإدارة العامة · مملكة البحرين 2025-2026<br>
+    البيانات المعروضة هي بيانات وهمية لأغراض العرض فقط · الإحصاءات الكبرى مستندة إلى المسح الصحي العالمي للطلاب GSHS البحرين 2016.
+  </p>
+  <div class="pillars">
+    <span class="pill pillar">⬡ مستند إلى I-SEHA</span>
+    <span class="pillar">◷ HL7 FHIR R4</span>
+    <span class="pillar">⚿ AES-256</span>
+    <span class="pillar">◉ WCAG 2.1 AA</span>
+  </div>
+</footer>
+
+<script>
+// تنقل بين الشاشات
+const tabs = document.querySelectorAll('.nav-tab');
+const screens = document.querySelectorAll('.screen');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const target = tab.dataset.screen;
+    tabs.forEach(t => t.classList.remove('active'));
+    screens.forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.querySelector(`.screen[data-screen="${target}"]`).classList.add('active');
+    window.scrollTo({top: tab.offsetTop - 80, behavior: 'smooth'});
+  });
+});
+
+// تبديل الأبناء في بوابة ولي الأمر
+const childTabs = document.querySelectorAll('.child-tab');
+childTabs.forEach(c => c.addEventListener('click', () => {
+  childTabs.forEach(x => x.classList.remove('active'));
+  c.classList.add('active');
+}));
+
+// تبديل فترة المخطط
+document.querySelectorAll('.chart-period button').forEach(b => {
+  b.addEventListener('click', e => {
+    const siblings = e.target.parentElement.querySelectorAll('button');
+    siblings.forEach(s => s.classList.remove('active'));
+    e.target.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
